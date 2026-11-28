@@ -13,21 +13,24 @@ class Video {
         $this->conn = $database->getConnection();
     }
 
-    public function create($title, $description, $filePath, $userId) {
-        $query = "INSERT INTO " . $this->table_name . " (title, description, file_path, user_id) VALUES (:title, :description, :file_path, :user_id)";
+    public function create($title, $description, $filePath, $userId, $categoryId) {
+        $query = "INSERT INTO " . $this->table_name . " (title, description, file_path, user_id, category_id) VALUES (:title, :description, :file_path, :user_id, :category_id)";
         $stmt = $this->conn->prepare($query);
 
         $stmt->bindParam(':title', $title);
         $stmt->bindParam(':description', $description);
         $stmt->bindParam(':file_path', $filePath);
         $stmt->bindParam(':user_id', $userId);
+        $stmt->bindParam(':category_id', $categoryId);
 
         return $stmt->execute();
     }
 
     public function getAll() {
-        $query = "SELECT v.*, u.username FROM " . $this->table_name . " v 
+        $query = "SELECT v.*, u.username, c.name as category_name 
+                  FROM " . $this->table_name . " v 
                   JOIN users u ON v.user_id = u.id 
+                  LEFT JOIN categories c ON v.category_id = c.id
                   ORDER BY v.uploaded_at DESC";
         $stmt = $this->conn->prepare($query);
         $stmt->execute();

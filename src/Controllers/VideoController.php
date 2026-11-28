@@ -15,6 +15,8 @@ class VideoController {
             header('Location: /login');
             exit;
         }
+        $categoryModel = new \App\Models\Category();
+        $categories = $categoryModel->getAll();
         require __DIR__ . '/../../views/upload.php';
     }
 
@@ -27,6 +29,7 @@ class VideoController {
         if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['video'])) {
             $title = trim($_POST['title']);
             $description = trim($_POST['description']);
+            $categoryId = !empty($_POST['category_id']) ? (int)$_POST['category_id'] : null;
             $file = $_FILES['video'];
 
             $allowedTypes = ['video/mp4', 'video/webm', 'video/ogg'];
@@ -39,7 +42,7 @@ class VideoController {
 
             if (move_uploaded_file($file['tmp_name'], $uploadPath)) {
                 $dbFilePath = '/uploads/' . $fileName;
-                $this->videoModel->create($title, $description, $dbFilePath, $_SESSION['user_id']);
+                $this->videoModel->create($title, $description, $dbFilePath, $_SESSION['user_id'], $categoryId);
                 
                 header('Location: /');
                 exit;
