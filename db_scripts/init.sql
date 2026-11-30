@@ -1,3 +1,4 @@
+CREATE DATABASE videohosting_db;
 -- Таблица пользователей
 CREATE TABLE users (
     id SERIAL PRIMARY KEY,
