@@ -15,6 +15,7 @@ require_once __DIR__ . '/../src/Controllers/AuthController.php';
 require_once __DIR__ . '/../src/Controllers/VideoController.php';
 require_once __DIR__ . '/../src/Models/Comment.php';
 require_once __DIR__ . '/../src/Controllers/CommentController.php';
+require_once __DIR__ . '/../src/Models/Category.php';
 
 use App\Core\Router;
 use App\Controllers\HomeController;

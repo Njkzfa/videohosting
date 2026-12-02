@@ -28,7 +28,7 @@
                         <form method="POST" action="/upload" enctype="multipart/form-data">
                             <div class="mb-4">
                                 <label class="form-label fw-semibold text-muted small">Название</label>
-                                <input type="text" name="title" class="form-control form-control-lg" placeholder="Придумайте броское название" required>
+                                <input type="text" name="title" class="form-control form-control-lg" placeholder="Придумайте название вашего видео" required>
                             </div>
                             
                             <div class="mb-4">
