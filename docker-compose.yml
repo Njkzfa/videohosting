@@ -1,0 +1,30 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      - db
+    environment:
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_DATABASE=videohosting_db
+      - DB_USERNAME=postgres
+      - DB_PASSWORD=QFGUFWAZ1
+
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: videohosting_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: QFGUFWAZ1
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./db_scripts/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  postgres_data:

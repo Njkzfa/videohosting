@@ -5,12 +5,20 @@ use PDO;
 use PDOException;
 
 class Database {
-    private $host = "localhost";
-    private $port = "5432";
-    private $db_name = "videohosting_db";
-    private $username = "postgres";
-    private $password = "QFGUFWAZ1";
+    private $host;
+    private $port;
+    private $db_name;
+    private $username;
+    private $password;
     public $conn;
+
+    public function __construct() {
+        $this->host = getenv('DB_HOST') ?: "db";
+        $this->port = getenv('DB_PORT') ?: "5432";
+        $this->db_name = getenv('DB_DATABASE') ?: "videohosting_db";
+        $this->username = getenv('DB_USERNAME') ?: "postgres";
+        $this->password = getenv('DB_PASSWORD') ?: "QFGUFWAZ1";
+    }
 
     public function getConnection() {
         $this->conn = null;

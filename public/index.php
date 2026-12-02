@@ -1,4 +1,10 @@
 <?php
+$sessionPath = __DIR__ . '/../sessions';
+if (!is_dir($sessionPath)) {
+    mkdir($sessionPath, 0777, true);
+}
+session_save_path($sessionPath);
+
 session_start();
 
 ini_set('display_errors', 1);
@@ -35,11 +41,7 @@ $router->add('POST', '/login', [new AuthController(), 'login']);
 $router->add('GET', '/logout', [new AuthController(), 'logout']);
 
 $router->add('GET', '/', function() {
-    if (!isset($_SESSION['user'])) {
-        header('Location: /login');
-        exit;
-    }
-    $videoModel = new \App\Models\Video();
+    $videoModel = new Video();
     $videos = $videoModel->getAll();
     require __DIR__ . '/../views/home.php';
 });

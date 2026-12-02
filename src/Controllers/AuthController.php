@@ -23,7 +23,9 @@ class AuthController {
             }
 
             if ($this->userModel->create($username, $email, $password)) {
+                $user = $this->userModel->findByUsername($username);
                 $_SESSION['user'] = $username;
+                $_SESSION['user_id'] = $user['id'];
                 header('Location: /');
                 exit;
             } else {

@@ -1,4 +1,3 @@
-CREATE DATABASE videohosting_db;
 -- Таблица пользователей
 CREATE TABLE users (
     id SERIAL PRIMARY KEY,
@@ -33,3 +32,5 @@ CREATE TABLE comments (
     video_id INT REFERENCES videos(id) ON DELETE CASCADE,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+INSERT INTO categories (name) VALUES ('Игры'), ('Музыка'), ('Обучение');
